@@ -26,7 +26,7 @@ import yt_dlp
 
 
 format_input = "mp4"
-url_input = "https://www.youtube.com/playlist?list=PLo4jXE-LdDTRLGDL59SkkLPBHVmYphuqI"
+url_input = "https://youtube.com/playlist?list=PLZjaOxYREinsoEHV9avPl7N1nURgRg6Qf&si=eHj81Vsss75tkvwj"
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -55,12 +55,10 @@ def download_playlist(
     if format == "mp4":
         ydl_opts = {
             **common_opts,
+            "remote_components": ["ejs:github"],
             "format": "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b",
             "merge_output_format": "mp4",
         }
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            ydl.download([url])
-
     elif format == "mp3":
         ydl_opts = {
             **common_opts,
@@ -71,8 +69,9 @@ def download_playlist(
                 "preferredquality": "192",
             }],
         }
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            ydl.download([url])
+
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+        ydl.download([url])
 
 if __name__ == "__main__":
     download_playlist(url_input, format_input)
