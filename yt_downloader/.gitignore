@@ -1,0 +1,20 @@
+# Cookies and personal data
+cookies.txt
+*.txt
+
+# scrapping results
+*.xlsx
+
+# ms_edge driver
+msedgedriver.exe
+edgedriver_win64.zip
+
+# Downloads
+downloads/
+Driver_Notes/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
